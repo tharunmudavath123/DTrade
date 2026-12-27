@@ -7,8 +7,9 @@ from exchange.models import Portfolio
 
 
 def get_crypto_compare():
-    CRYPTO_COMPARE_API = config("CRYPTO_COMPARE_API")
-    cryptocompare.cryptocompare._set_api_key_parameter(CRYPTO_COMPARE_API)
+    CRYPTO_COMPARE_API = config("CRYPTO_COMPARE_API", default="")
+    if CRYPTO_COMPARE_API:
+        cryptocompare.cryptocompare._set_api_key_parameter(CRYPTO_COMPARE_API)
     return cryptocompare
 
 
@@ -53,6 +54,8 @@ def pretify(float_num):
 
 
 def search_symbol(pair):
+    if re.fullmatch(r"[A-Z0-9]{2,12}-[A-Z0-9]{2,12}", pair.upper()):
+        return "BINANCE:" + pair.upper().replace("-", "")
     res = requests.get(f"https://symbol-search.tradingview.com/symbol_search/?text={pair}&type=crypto")
     if res.status_code == 200:
         res = res.json()

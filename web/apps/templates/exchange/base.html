@@ -13,17 +13,7 @@
 	<link rel="icon" href="{% static 'exchange/img/favicon.png' %}" type="image/x-icon">
 	<link rel="stylesheet" href="{% static 'exchange/css/style.css' %}">
 	<script src="{% static 'exchange/js/base/jquery-3.4.1.min.js' %}"></script>
-	<meta name="google-site-verification" content="rlYNJsJJktY04G_LnK3oTwCloqeEWF3tcwk2cU2rWzk" />
-	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-M8QWQYGT2M"></script>
-	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-
-	  gtag('config', 'G-M8QWQYGT2M');
-	</script>
-</head>
+	</head>
 
 <body id="dark">
 	<header class="dark-bb">
@@ -138,6 +128,7 @@
 			</div>
 		</nav>
 	</header>
+{% if request.get_host and ".onrender.com" in request.get_host %}<div class="text-center bg-dark text-light py-2">DTrade demo · Simulated balances only · Guest data is temporary</div>{% endif %}
 
 	{% block main %}
 

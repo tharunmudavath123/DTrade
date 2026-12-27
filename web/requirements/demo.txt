@@ -1,0 +1,10 @@
+Django>=5.2,<5.3
+channels>=4.2,<5
+uvicorn[standard]>=0.34,<1
+whitenoise>=6.8,<7
+django-gravatar2
+django-environ
+python-decouple
+requests
+cryptocompare
+celery>=5.4,<6

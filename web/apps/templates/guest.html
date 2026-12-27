@@ -1,0 +1,9 @@
+{% extends "exchange/base.html" %}
+{% block title %}Guest demo{% endblock %}
+{% block main %}
+<main class="container text-center py-5 text-white">
+<h1>Try DTrade</h1>
+<p>Start with 1,000 simulated USDT. No deposits or real trades. Guest data may reset when the server restarts.</p>
+<form method="post">{% csrf_token %}<button class="btn btn-primary btn-lg">Start demo</button></form>
+</main>
+{% endblock %}
